@@ -26,18 +26,18 @@ ALTER TABLE static_site ADD CONSTRAINT FK_F2ED5051F6BD1646 FOREIGN KEY (site_id)
 ALTER TABLE static_site ADD CONSTRAINT FK_F2ED5051BE04EA9 FOREIGN KEY (job_id) REFERENCES job (id) ON DELETE SET NULL;
 SQL;
         $conn = $services->get('Omeka\Connection');
-        $conn->exec('SET FOREIGN_KEY_CHECKS=0;');
-        $conn->exec($sql);
-        $conn->exec('SET FOREIGN_KEY_CHECKS=1;');
+        $conn->executeStatement('SET FOREIGN_KEY_CHECKS=0;');
+        $conn->executeStatement($sql);
+        $conn->executeStatement('SET FOREIGN_KEY_CHECKS=1;');
     }
 
     public function uninstall(ServiceLocatorInterface $services)
     {
         $conn = $services->get('Omeka\Connection');
 
-        $conn->exec('SET FOREIGN_KEY_CHECKS=0;');
-        $conn->exec('DROP TABLE IF EXISTS static_site;');
-        $conn->exec('SET FOREIGN_KEY_CHECKS=1;');
+        $conn->executeStatement('SET FOREIGN_KEY_CHECKS=0;');
+        $conn->executeStatement('DROP TABLE IF EXISTS static_site;');
+        $conn->executeStatement('SET FOREIGN_KEY_CHECKS=1;');
     }
 
     public function upgrade($oldVersion, $newVersion, ServiceLocatorInterface $services)
@@ -46,8 +46,8 @@ SQL;
 
         if (Comparator::lessThan($oldVersion, '1.2.0')) {
             // Change name column from DEFAULT NULL to NOT NULL.
-            $conn->exec("UPDATE static_site SET name = '' WHERE name IS NULL");
-            $conn->exec("ALTER TABLE static_site MODIFY COLUMN name VARCHAR(255) NOT NULL");
+            $conn->executeStatement("UPDATE static_site SET name = '' WHERE name IS NULL");
+            $conn->executeStatement("ALTER TABLE static_site MODIFY COLUMN name VARCHAR(255) NOT NULL");
         }
     }
 
