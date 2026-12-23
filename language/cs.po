@@ -1,0 +1,181 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Martin Slavík <martin.d.slavik@gmail.com>, 2026
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 23:05-0500\n"
+"PO-Revision-Date: 2025-08-14 15:08+0000\n"
+"Last-Translator: Martin Slavík <martin.d.slavik@gmail.com>, 2026\n"
+"Language-Team: Czech (https://app.transifex.com/omeka/teams/14184/cs/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: cs\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+
+#: src/Controller/SiteAdmin/IndexController.php:73
+#, php-format
+msgid "Exporting static site \"%s\"."
+msgstr "Probíhá export statického webu „%s“."
+
+#: src/Controller/SiteAdmin/IndexController.php:75
+#: src/Controller/SiteAdmin/IndexController.php:123
+msgid "See this job for progress."
+msgstr "Průběh můžete sledovat v této úloze."
+
+#: src/Controller/SiteAdmin/IndexController.php:121
+msgid ""
+"Successfully deleted the static site resource. Deleting static site "
+"artifacts from the server."
+msgstr ""
+"Zdroj statického webu byl úspěšně smazán. Probíhá mazání vygenerovaných "
+"souborů statického webu ze serveru."
+
+#: src/Controller/SiteAdmin/IndexController.php:127
+msgid ""
+"Successfully deleted the static site resource. Could not delete static site "
+"artifacts from the server."
+msgstr ""
+"Zdroj statického webu byl úspěšně smazán. Vygenerované soubory statického "
+"webu se nepodařilo ze serveru smazat."
+
+#: view/static-site-export/site-admin/index/browse.phtml:9
+msgid "Static sites"
+msgstr "Statické weby"
+
+#: view/static-site-export/site-admin/index/browse.phtml:9
+#: view/static-site-export/site-admin/index/export.phtml:3
+msgid "Static Site Export"
+msgstr "Export statického webu"
+
+#: view/static-site-export/site-admin/index/browse.phtml:13
+msgid "Export new static site"
+msgstr "Exportovat nový statický web"
+
+#: view/static-site-export/site-admin/index/browse.phtml:21
+msgid "Date created"
+msgstr "Datum vytvoření"
+
+#: view/static-site-export/site-admin/index/browse.phtml:37
+msgid "Export status"
+msgstr "Stav exportu"
+
+#: view/static-site-export/site-admin/index/browse.phtml:66
+#: view/static-site-export/site-admin/index/show-details.phtml:28
+msgid "[unknown]"
+msgstr "[neznámé]"
+
+#: view/static-site-export/site-admin/index/browse.phtml:81
+#, php-format
+msgid "No static sites found. %s"
+msgstr "Nebyly nalezeny žádné statické weby. %s"
+
+#: view/static-site-export/site-admin/index/browse.phtml:82
+msgid "Export new static site."
+msgstr "Exportujte nový statický web."
+
+#: view/static-site-export/site-admin/index/export.phtml:3
+msgid "Export static site"
+msgstr "Exportovat statický web"
+
+#: view/static-site-export/site-admin/index/export.phtml:9
+msgid "Begin export"
+msgstr "Spustit export"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:14
+msgid "Export job"
+msgstr "Úloha exportu"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:18
+#, php-format
+msgid "Status: %s [%s]"
+msgstr "Stav: %s [%s]"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:22
+msgid "no log"
+msgstr "bez protokolu"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:25
+#, php-format
+msgid "Started: %s"
+msgstr "Spuštěno: %s"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:26
+#, php-format
+msgid "Ended: %s"
+msgstr "Ukončeno: %s"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:43
+msgid "Base URL"
+msgstr "Základní URL"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:53
+msgid "Include private resources"
+msgstr "Zahrnout soukromé zdroje"
+
+#: src/Api/Adapter/StaticSiteAdapter.php:42
+msgid "Cannot update a static site"
+msgstr "Statický web nelze aktualizovat"
+
+#: src/Api/Adapter/StaticSiteAdapter.php:47
+msgid "A site must have an ID"
+msgstr "Web musí mít ID"
+
+#: src/Controller/SiteAdmin/IndexController.php:99
+msgid "static site"
+msgstr "statický web"
+
+#: src/Form/StaticSiteForm.php:16
+msgid ""
+"Enter the absolute URL of your published site including the protocol, host, "
+"path, and a trailing slash. This is optional and can be set after export, "
+"prior to build, in hugo.json under baseURL."
+msgstr ""
+"Zadejte absolutní URL adresu publikovaného webu včetně protokolu, hostitele,"
+" cesty a koncového lomítka. Toto nastavení je volitelné a lze jej nastavit "
+"po exportu, před sestavením webu, v souboru hugo.json pod klíčem baseURL."
+
+#: src/Form/StaticSiteForm.php:27
+msgid ""
+"Select an Omeka theme to use to style your site. This is optional and can be"
+" set after export, prior to build, in hugo.json under params.theme."
+msgstr ""
+"Vyberte motiv Omeka, který se použije pro vzhled webu. Toto nastavení je "
+"volitelné a lze jej nastavit po exportu, před sestavením webu, v souboru "
+"hugo.json pod klíčem params.theme."
+
+#: src/Form/StaticSiteForm.php:41
+msgid ""
+"Check to include private resources in the export. The default behavior is to"
+" exclude private resources. This must be set prior to export."
+msgstr ""
+"Zaškrtněte pro zahrnutí soukromých zdrojů do exportu. Výchozím chováním je "
+"soukromé zdroje vynechat. Toto nastavení je nutné provést před exportem."
+
+#: src/Form/ModuleConfigForm.php:17
+msgid "Sites directory path"
+msgstr "Cesta k adresáři webů"
+
+#: src/Form/ModuleConfigForm.php:18
+msgid ""
+"Enter the path to the directory where your static sites will be saved. The "
+"path must exist and be writable by the web server."
+msgstr ""
+"Zadejte cestu k adresáři, kam se budou ukládat statické weby. Cesta musí "
+"existovat a webový server do ní musí mít oprávnění k zápisu."
+
+#: src/Form/ModuleConfigForm.php:37
+msgid ""
+"Invalid sites directory path. The path must exist and be writable by the web"
+" server."
+msgstr ""
+"Neplatná cesta k adresáři webů. Cesta musí existovat a webový server do ní "
+"musí mít oprávnění k zápisu."

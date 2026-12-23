@@ -1,0 +1,181 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Tomasz Sopylo <tomasz@sopylo.pl>, 2026
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 23:05-0500\n"
+"PO-Revision-Date: 2025-08-14 15:08+0000\n"
+"Last-Translator: Tomasz Sopylo <tomasz@sopylo.pl>, 2026\n"
+"Language-Team: Polish (https://app.transifex.com/omeka/teams/14184/pl/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
+
+#: src/Controller/SiteAdmin/IndexController.php:73
+#, php-format
+msgid "Exporting static site \"%s\"."
+msgstr "Eksportowanie statycznej witryny \"%s\"."
+
+#: src/Controller/SiteAdmin/IndexController.php:75
+#: src/Controller/SiteAdmin/IndexController.php:123
+msgid "See this job for progress."
+msgstr "Zobacz tę pracę, aby śledzić postępy."
+
+#: src/Controller/SiteAdmin/IndexController.php:121
+msgid ""
+"Successfully deleted the static site resource. Deleting static site "
+"artifacts from the server."
+msgstr ""
+"Pomyślnie usunięto zasób statycznej witryny. Usuwanie artefaktów statycznej "
+"witryny z serwera."
+
+#: src/Controller/SiteAdmin/IndexController.php:127
+msgid ""
+"Successfully deleted the static site resource. Could not delete static site "
+"artifacts from the server."
+msgstr ""
+"Pomyślnie usunięto zasób statycznej witryny. Nie można usunąć artefaktów "
+"statycznej witryny z serwera."
+
+#: view/static-site-export/site-admin/index/browse.phtml:9
+msgid "Static sites"
+msgstr "Strony statyczne"
+
+#: view/static-site-export/site-admin/index/browse.phtml:9
+#: view/static-site-export/site-admin/index/export.phtml:3
+msgid "Static Site Export"
+msgstr "Eksport statycznej witryny"
+
+#: view/static-site-export/site-admin/index/browse.phtml:13
+msgid "Export new static site"
+msgstr "Eksportuj nową statyczną stronę"
+
+#: view/static-site-export/site-admin/index/browse.phtml:21
+msgid "Date created"
+msgstr "Data utworzenia"
+
+#: view/static-site-export/site-admin/index/browse.phtml:37
+msgid "Export status"
+msgstr "Status eksportu"
+
+#: view/static-site-export/site-admin/index/browse.phtml:66
+#: view/static-site-export/site-admin/index/show-details.phtml:28
+msgid "[unknown]"
+msgstr "[unknown]"
+
+#: view/static-site-export/site-admin/index/browse.phtml:81
+#, php-format
+msgid "No static sites found. %s"
+msgstr "Nie znaleziono statycznych stron. %s"
+
+#: view/static-site-export/site-admin/index/browse.phtml:82
+msgid "Export new static site."
+msgstr "Eksportuj nową statyczną stronę."
+
+#: view/static-site-export/site-admin/index/export.phtml:3
+msgid "Export static site"
+msgstr "Eksportuj statyczną stronę"
+
+#: view/static-site-export/site-admin/index/export.phtml:9
+msgid "Begin export"
+msgstr "Rozpocznij eksport"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:14
+msgid "Export job"
+msgstr "Eksportuj zadanie"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:18
+#, php-format
+msgid "Status: %s [%s]"
+msgstr "Status: %s [%s]"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:22
+msgid "no log"
+msgstr "brak logów"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:25
+#, php-format
+msgid "Started: %s"
+msgstr "Rozpoczęto: %s"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:26
+#, php-format
+msgid "Ended: %s"
+msgstr "Zakończono: %s"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:43
+msgid "Base URL"
+msgstr "Podstawowy adres URL"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:53
+msgid "Include private resources"
+msgstr "Uwzględnij zasoby prywatne"
+
+#: src/Api/Adapter/StaticSiteAdapter.php:42
+msgid "Cannot update a static site"
+msgstr "Nie można zaktualizować statycznej witryny"
+
+#: src/Api/Adapter/StaticSiteAdapter.php:47
+msgid "A site must have an ID"
+msgstr "Strona musi mieć identyfikator."
+
+#: src/Controller/SiteAdmin/IndexController.php:99
+msgid "static site"
+msgstr "strona statyczna"
+
+#: src/Form/StaticSiteForm.php:16
+msgid ""
+"Enter the absolute URL of your published site including the protocol, host, "
+"path, and a trailing slash. This is optional and can be set after export, "
+"prior to build, in hugo.json under baseURL."
+msgstr ""
+"Wprowadź absolutny adres URL swojego opublikowanego serwisu, w tym protokół,"
+" host, ścieżkę i ukośnik na końcu. Jest to opcjonalne i można to ustawić po "
+"eksporcie, przed budowaniem, w hugo.json pod baseURL."
+
+#: src/Form/StaticSiteForm.php:27
+msgid ""
+"Select an Omeka theme to use to style your site. This is optional and can be"
+" set after export, prior to build, in hugo.json under params.theme."
+msgstr ""
+"Wybierz motyw Omeka, który chcesz użyć do stylizacji swojej witryny. Jest to"
+" opcjonalne i można to ustawić po eksporcie, przed budową, w hugo.json pod "
+"params.theme."
+
+#: src/Form/StaticSiteForm.php:41
+msgid ""
+"Check to include private resources in the export. The default behavior is to"
+" exclude private resources. This must be set prior to export."
+msgstr ""
+"Sprawdź, czy uwzględnić zasoby prywatne w eksporcie. Domyślne zachowanie to "
+"wykluczenie zasobów prywatnych. To musi być ustawione przed eksportem."
+
+#: src/Form/ModuleConfigForm.php:17
+msgid "Sites directory path"
+msgstr "Ścieżka katalogu witryn"
+
+#: src/Form/ModuleConfigForm.php:18
+msgid ""
+"Enter the path to the directory where your static sites will be saved. The "
+"path must exist and be writable by the web server."
+msgstr ""
+"Wprowadź ścieżkę do katalogu, w którym będą zapisywane Twoje statyczne "
+"strony. Ścieżka musi istnieć i być zapisywalna przez serwer WWW."
+
+#: src/Form/ModuleConfigForm.php:37
+msgid ""
+"Invalid sites directory path. The path must exist and be writable by the web"
+" server."
+msgstr ""
+"Nieprawidłowa ścieżka katalogu witryn. Ścieżka musi istnieć i być "
+"zapisywalna przez serwer WWW."

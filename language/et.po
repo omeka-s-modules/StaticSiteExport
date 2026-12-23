@@ -1,0 +1,165 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Rivo Zängov <eraser@eraser.ee>, 2026
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 23:05-0500\n"
+"PO-Revision-Date: 2025-08-14 15:08+0000\n"
+"Last-Translator: Rivo Zängov <eraser@eraser.ee>, 2026\n"
+"Language-Team: Estonian (https://app.transifex.com/omeka/teams/14184/et/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: et\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/Controller/SiteAdmin/IndexController.php:73
+#, php-format
+msgid "Exporting static site \"%s\"."
+msgstr ""
+
+#: src/Controller/SiteAdmin/IndexController.php:75
+#: src/Controller/SiteAdmin/IndexController.php:123
+msgid "See this job for progress."
+msgstr ""
+
+#: src/Controller/SiteAdmin/IndexController.php:121
+msgid ""
+"Successfully deleted the static site resource. Deleting static site "
+"artifacts from the server."
+msgstr ""
+
+#: src/Controller/SiteAdmin/IndexController.php:127
+msgid ""
+"Successfully deleted the static site resource. Could not delete static site "
+"artifacts from the server."
+msgstr ""
+
+#: view/static-site-export/site-admin/index/browse.phtml:9
+msgid "Static sites"
+msgstr "Staatilised saidid"
+
+#: view/static-site-export/site-admin/index/browse.phtml:9
+#: view/static-site-export/site-admin/index/export.phtml:3
+msgid "Static Site Export"
+msgstr "Staatilise saidi ekportimine"
+
+#: view/static-site-export/site-admin/index/browse.phtml:13
+msgid "Export new static site"
+msgstr "Ekspordi uus staatiline sait"
+
+#: view/static-site-export/site-admin/index/browse.phtml:21
+msgid "Date created"
+msgstr "Loomise kuupäev"
+
+#: view/static-site-export/site-admin/index/browse.phtml:37
+msgid "Export status"
+msgstr "Eksportimise staatus"
+
+#: view/static-site-export/site-admin/index/browse.phtml:66
+#: view/static-site-export/site-admin/index/show-details.phtml:28
+msgid "[unknown]"
+msgstr "[tundmatu]"
+
+#: view/static-site-export/site-admin/index/browse.phtml:81
+#, php-format
+msgid "No static sites found. %s"
+msgstr "Staatilisi saite ei leitud. %s"
+
+#: view/static-site-export/site-admin/index/browse.phtml:82
+msgid "Export new static site."
+msgstr "Ekspordi uus staatiline sait."
+
+#: view/static-site-export/site-admin/index/export.phtml:3
+msgid "Export static site"
+msgstr "Ekspordi staatiline sait"
+
+#: view/static-site-export/site-admin/index/export.phtml:9
+msgid "Begin export"
+msgstr "Alusta eksportimist"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:14
+msgid "Export job"
+msgstr ""
+
+#: view/static-site-export/site-admin/index/show-details.phtml:18
+#, php-format
+msgid "Status: %s [%s]"
+msgstr "Staatus: %s [%s]"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:22
+msgid "no log"
+msgstr "logi pole"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:25
+#, php-format
+msgid "Started: %s"
+msgstr "Alustatud: %s"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:26
+#, php-format
+msgid "Ended: %s"
+msgstr "Lõpetatud: %s"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:43
+msgid "Base URL"
+msgstr "Baas URL"
+
+#: view/static-site-export/site-admin/index/show-details.phtml:53
+msgid "Include private resources"
+msgstr ""
+
+#: src/Api/Adapter/StaticSiteAdapter.php:42
+msgid "Cannot update a static site"
+msgstr ""
+
+#: src/Api/Adapter/StaticSiteAdapter.php:47
+msgid "A site must have an ID"
+msgstr ""
+
+#: src/Controller/SiteAdmin/IndexController.php:99
+msgid "static site"
+msgstr "staatiline sait"
+
+#: src/Form/StaticSiteForm.php:16
+msgid ""
+"Enter the absolute URL of your published site including the protocol, host, "
+"path, and a trailing slash. This is optional and can be set after export, "
+"prior to build, in hugo.json under baseURL."
+msgstr ""
+
+#: src/Form/StaticSiteForm.php:27
+msgid ""
+"Select an Omeka theme to use to style your site. This is optional and can be"
+" set after export, prior to build, in hugo.json under params.theme."
+msgstr ""
+
+#: src/Form/StaticSiteForm.php:41
+msgid ""
+"Check to include private resources in the export. The default behavior is to"
+" exclude private resources. This must be set prior to export."
+msgstr ""
+
+#: src/Form/ModuleConfigForm.php:17
+msgid "Sites directory path"
+msgstr ""
+
+#: src/Form/ModuleConfigForm.php:18
+msgid ""
+"Enter the path to the directory where your static sites will be saved. The "
+"path must exist and be writable by the web server."
+msgstr ""
+
+#: src/Form/ModuleConfigForm.php:37
+msgid ""
+"Invalid sites directory path. The path must exist and be writable by the web"
+" server."
+msgstr ""

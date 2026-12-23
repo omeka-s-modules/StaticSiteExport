@@ -4,16 +4,16 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Giorgio Comai <g@giorgiocomai.eu>, 2025
+# Giorgio Comai <g@giorgiocomai.eu>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-26 16:27-0500\n"
+"POT-Creation-Date: 2026-12-22 23:05-0500\n"
 "PO-Revision-Date: 2025-08-14 15:08+0000\n"
-"Last-Translator: Giorgio Comai <g@giorgiocomai.eu>, 2025\n"
+"Last-Translator: Giorgio Comai <g@giorgiocomai.eu>, 2026\n"
 "Language-Team: Italian (https://app.transifex.com/omeka/teams/14184/it/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -24,7 +24,7 @@ msgstr ""
 #: src/Controller/SiteAdmin/IndexController.php:73
 #, php-format
 msgid "Exporting static site \"%s\"."
-msgstr ""
+msgstr "Esportazione del sito \"%s\" in corso."
 
 #: src/Controller/SiteAdmin/IndexController.php:75
 #: src/Controller/SiteAdmin/IndexController.php:123
@@ -71,7 +71,7 @@ msgstr "Stato dell'esportazione"
 #: view/static-site-export/site-admin/index/browse.phtml:66
 #: view/static-site-export/site-admin/index/show-details.phtml:28
 msgid "[unknown]"
-msgstr ""
+msgstr "[sconosciuto]"
 
 #: view/static-site-export/site-admin/index/browse.phtml:81
 #, php-format
