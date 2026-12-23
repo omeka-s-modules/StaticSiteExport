@@ -49,7 +49,13 @@ class Media implements BlockLayoutInterface
             if (!$item) {
                 continue;
             }
+            if (!in_array($item->id(), $job->getItemIds())) {
+                continue; // Item not in the export.
+            }
             $media = $attachment->media() ?: $item->primaryMedia();
+            if ($media && !$media->isPublic() && !$job->getStaticSite()->dataValue('include_private')) {
+                $media = null; // Do not export private media when private resources not included.
+            }
             $caption = $attachment->caption();
             $markdown[] = '{{< omeka-div class="item resource" >}}';
             if ($media) {
@@ -62,11 +68,11 @@ class Media implements BlockLayoutInterface
             }
             if ('item_title' === $showTitleOption) {
                 $markdown[] = '{{% omeka-html %}}' . sprintf('### %s', $job->getLinkMarkdown($item)) . '{{% /omeka-html %}}';
-            } elseif ('file_name' === $showTitleOption) {
-                $markdown[] = '{{% omeka-html %}}' . sprintf('### %s', $media->displayTitle()) . '{{% /omeka-html %}}';
+            } elseif ('file_name' === $showTitleOption && $media) {
+                $markdown[] = '{{% omeka-html %}}' . sprintf('### %s', $job->escapeShortcodes($media->displayTitle())) . '{{% /omeka-html %}}';
             }
             if ($caption) {
-                $markdown[] = $caption;
+                $markdown[] = $job->escapeShortcodes($caption);
             }
             $markdown[] = '{{< /omeka-div >}}';
         }

@@ -41,15 +41,15 @@ $owner = $staticSite->owner();
 
 <div class="meta-group">
     <h4><?php echo $this->translate('Base URL'); ?></h4>
-    <div class="value"><?php echo $staticSite->dataValue('base_url'); ?></div>
+    <div class="value"><?php echo $this->escapeHtml($staticSite->dataValue('base_url')); ?></div>
 </div>
 
 <div class="meta-group">
     <h4><?php echo $this->translate('Theme'); ?></h4>
-    <div class="value"><?php echo $staticSite->dataValue('theme'); ?></div>
+    <div class="value"><?php echo $this->escapeHtml($staticSite->dataValue('theme')); ?></div>
 </div>
 
 <div class="meta-group">
     <h4><?php echo $this->translate('Include private resources'); ?></h4>
-    <div class="value"><?php echo $staticSite->dataValue('include_private'); ?></div>
+    <div class="value"><?php echo $this->escapeHtml($staticSite->dataValue('include_private')); ?></div>
 </div>

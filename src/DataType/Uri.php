@@ -13,8 +13,8 @@ class Uri implements DataTypeInterface
         ArrayObject $frontMatterPage,
         ArrayObject $frontMatterBlock
     ): string {
-        $uri = $value->uri();
-        $label = $value->value();
+        $uri = $job->escapeShortcodes((string) $value->uri());
+        $label = $job->escapeShortcodes((string) $value->value());
         return sprintf("[%s](%s)", $label ? $label : $uri, $uri);
     }
 }

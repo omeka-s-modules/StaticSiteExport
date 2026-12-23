@@ -18,6 +18,9 @@ class MediaRender implements ResourcePageBlockLayoutInterface
             // Account for resources with asset thumbnails.
             return $job->getThumbnailShortcode($resource, ['thumbnailType' => 'large']);
         }
+        if (!$media->isPublic() && !$job->getStaticSite()->dataValue('include_private')) {
+            return ''; // Do not export private media when private resources not included.
+        }
         $mediaRenderer = $job->get('StaticSiteExport\MediaRendererManager')->get($media->renderer());
         return $mediaRenderer->getMarkdown($job, $media, $frontMatterPage, $frontMatterBlock);
     }

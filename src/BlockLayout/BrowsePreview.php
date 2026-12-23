@@ -41,7 +41,7 @@ class BrowsePreview implements BlockLayoutInterface
         // Build the markdown.
         $markdown = [];
         if ($blockHeading) {
-            $markdown[] = sprintf('### %s', $blockHeading);
+            $markdown[] = sprintf('### %s', $job->escapeShortcodes($blockHeading));
         }
         $markdown[] = sprintf(
             '{{< omeka-resource-list section="%s" resource-ids="%s" >}}',
@@ -51,7 +51,7 @@ class BrowsePreview implements BlockLayoutInterface
         $blockLinkText = $block->dataValue('link-text') ?? $job->translate('Browse all');
         $markdown[] = sprintf(
             '[%s]({{< ref "/%s" >}})',
-            $job->escape(['[', ']'], $blockLinkText),
+            $job->escape(['[', ']'], $job->escapeShortcodes($blockLinkText)),
             $sections[$block->dataValue('resource_type', 'items')]
         );
 

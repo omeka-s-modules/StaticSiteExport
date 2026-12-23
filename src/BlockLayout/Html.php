@@ -13,6 +13,6 @@ class Html implements BlockLayoutInterface
         ArrayObject $frontMatterPage,
         ArrayObject $frontMatterBlock
     ): string {
-        return sprintf('{{< omeka-html >}}%s{{< /omeka-html >}}', $block->dataValue('html', ''));
+        return sprintf('{{< omeka-html >}}%s{{< /omeka-html >}}', $job->escapeShortcodes($block->dataValue('html', '')));
     }
 }

@@ -25,10 +25,10 @@ class Resource implements DataTypeInterface
         }
         return sprintf(
             '[%s]({{< ref "/%s/%s" >}} "%s")',
-            $job->escape(['[', ']'], $valueResource->displayTitle()),
+            $job->escape(['[', ']'], $job->escapeShortcodes($valueResource->displayTitle())),
             $contentDirectory,
             $valueResource->id(),
-            $job->escape(['"'], $valueResource->displayTitle()),
+            $job->escape(['"'], $job->escapeShortcodes($valueResource->displayTitle())),
         );
     }
 }

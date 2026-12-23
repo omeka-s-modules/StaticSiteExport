@@ -14,6 +14,8 @@ class Youtube implements MediaRendererInterface
         ArrayObject $frontMatterBlock
     ): string {
         $data = $media->mediaData();
-        return sprintf('{{< youtube id="%s" >}}', $data['id']);
+        // A video ID is letters, digits, underscores, and hyphens.
+        $id = preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $data['id']);
+        return sprintf('{{< youtube id="%s" >}}', $id);
     }
 }

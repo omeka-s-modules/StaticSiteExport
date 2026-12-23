@@ -20,7 +20,7 @@ class ResourceClass implements ResourcePageBlockLayoutInterface
         return sprintf(
             "%s\n: %s",
             $job->translate('Resource class'),
-            $resourceClass->label()
+            $job->escapeShortcodes($resourceClass->label())
         );
     }
 }

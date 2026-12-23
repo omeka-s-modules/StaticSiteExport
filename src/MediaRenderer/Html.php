@@ -14,6 +14,6 @@ class Html implements MediaRendererInterface
         ArrayObject $frontMatterBlock
     ): string {
         $data = $media->mediaData();
-        return sprintf('{{< omeka-html >}}%s{{< /omeka-html >}}', $data['html']);
+        return sprintf('{{< omeka-html >}}%s{{< /omeka-html >}}', $job->escapeShortcodes((string) $data['html']));
     }
 }

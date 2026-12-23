@@ -13,6 +13,8 @@ class Literal implements DataTypeInterface
         ArrayObject $frontMatterPage,
         ArrayObject $frontMatterBlock
     ): string {
-        return sprintf('{{< omeka-literal lang="%s" >}}%s{{< /omeka-literal >}}', $value->lang(), $value->value());
+        // A language tag is letters, digits, and hyphens (or underscores).
+        $lang = preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $value->lang());
+        return sprintf('{{< omeka-literal lang="%s" >}}%s{{< /omeka-literal >}}', $lang, $job->escapeShortcodes((string) $value->value()));
     }
 }

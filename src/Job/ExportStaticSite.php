@@ -608,10 +608,13 @@ class ExportStaticSite extends AbstractStaticSiteJob
                 FROM media media
                 INNER JOIN item_site item_site ON media.item_id = item_site.item_id
                 INNER JOIN resource resource ON media.id = resource.id
+                INNER JOIN resource item_resource ON media.item_id = item_resource.id
                 WHERE item_site.site_id = :site_id
                 %s
                 ORDER BY resource.id',
-                $includePrivate ? '' : 'AND resource.is_public = 1'
+                // A visitor cannot see the media of a private item, whatever
+                // the media's own visibility.
+                $includePrivate ? '' : 'AND resource.is_public = 1 AND item_resource.is_public = 1'
             );
             $stmt = $this->get('Omeka\Connection')->prepare($sql);
             $stmt->bindValue('site_id', $this->getStaticSite()->site()->id());
@@ -686,6 +689,34 @@ class ExportStaticSite extends AbstractStaticSiteJob
             }
             $this->get('MvcTranslator')->getDelegatedTranslator()->setLocale($locale);
         }
+        if (!$this->getStaticSite()->dataValue('include_private')) {
+            // Leave private values, and values that link to a private
+            // resource, out of everything the export writes. Every resource's
+            // values pass through this event, including those in its JSON file
+            // and its description.
+            $this->get('SharedEventManager')->attach('*', 'rep.resource.values', function (Event $event) {
+                $values = $event->getParam('values');
+                foreach ($values as $term => $valueData) {
+                    foreach ($valueData['values'] as $index => $value) {
+                        $valueResource = $value->valueResource();
+                        if (!$value->isPublic() || ($valueResource && !$valueResource->isPublic())) {
+                            unset($values[$term]['values'][$index]);
+                        }
+                    }
+                    if (!$values[$term]['values']) {
+                        unset($values[$term]);
+                    }
+                }
+                $event->setParam('values', $values);
+            });
+            // Leave the reverse links out of every JSON file. They name each
+            // resource that links to this one, private resources included.
+            $this->get('SharedEventManager')->attach('*', 'rep.resource.json', function (Event $event) {
+                $jsonLd = $event->getParam('jsonLd');
+                unset($jsonLd['@reverse']);
+                $event->setParam('jsonLd', $jsonLd);
+            });
+        }
     }
 
     /**
@@ -718,8 +749,8 @@ class ExportStaticSite extends AbstractStaticSiteJob
         $command = sprintf(
             '%s %s -d %s',
             $this->get('Omeka\Cli')->getCommandPath('unzip'),
-            sprintf('%s/data/gohugo-theme-omeka-s.zip', $modulePath),
-            sprintf('%s/themes/', $this->getSiteDirectoryPath())
+            escapeshellarg(sprintf('%s/data/gohugo-theme-omeka-s.zip', $modulePath)),
+            escapeshellarg(sprintf('%s/themes/', $this->getSiteDirectoryPath()))
         );
         $this->execute($command);
 
@@ -840,10 +871,11 @@ class ExportStaticSite extends AbstractStaticSiteJob
         $command = sprintf(
             '%s %s && %s --recurse-paths %s %s',
             $this->get('Omeka\Cli')->getCommandPath('cd'),
-            $this->getSitesDirectoryPath(),
+            escapeshellarg($this->getSitesDirectoryPath()),
             $this->get('Omeka\Cli')->getCommandPath('zip'),
-            sprintf('%s.zip', $this->getStaticSiteName()),
-            $this->getStaticSiteName()
+            // The "./" keeps a name that starts with a hyphen from being read as an option.
+            escapeshellarg(sprintf('./%s.zip', $this->getStaticSiteName())),
+            escapeshellarg(sprintf('./%s', $this->getStaticSiteName()))
         );
         $this->execute($command);
     }
@@ -1032,6 +1064,18 @@ class ExportStaticSite extends AbstractStaticSiteJob
     }
 
     /**
+     * Keep text from being read as a Hugo shortcode.
+     *
+     * Hugo runs anything in a content file that starts with "{{<" or "{{%" as a
+     * shortcode, wherever it appears. This puts a zero-width space between the
+     * two braces, which looks the same on the page and is no longer a shortcode.
+     */
+    public function escapeShortcodes(string $string): string
+    {
+        return str_replace(['{{<', '{{%'], ["{\u{200B}{<", "{\u{200B}{%"], $string);
+    }
+
+    /**
      * Translate a message.
      */
     public function translate($message)
@@ -1064,10 +1108,10 @@ class ExportStaticSite extends AbstractStaticSiteJob
         return sprintf(
             '%s[%s]({{< ref "/%s/%s" >}} "%s")',
             $options['thumbnailType'] ? $this->getThumbnailShortcode($resource, $options) : '',
-            $this->escape(['[', ']'], $resource->displayTitle()),
+            $this->escape(['[', ']'], $this->escapeShortcodes($resource->displayTitle())),
             $resourceTypePath,
             $resource->id(),
-            $this->escape(['"'], $resource->displayTitle()),
+            $this->escape(['"'], $this->escapeShortcodes($resource->displayTitle())),
         );
     }
 
@@ -1084,7 +1128,7 @@ class ExportStaticSite extends AbstractStaticSiteJob
             $property = $valueData['property'];
             $altLabel = $valueData['alternate_label'];
             $altComment = $valueData['alternate_comment'];
-            $markdown[] = sprintf("%s", $altLabel ?? $this->translate($property->label()));
+            $markdown[] = sprintf("%s", $this->escapeShortcodes($altLabel ?? $this->translate($property->label())));
             foreach ($valueData['values'] as $value) {
                 $dataType = $this->get('StaticSiteExport\DataTypeManager')->get($value->type());
                 $markdown[] = sprintf(': %s', $dataType->getMarkdown($this, $value, $frontMatterPage, $frontMatterBlock));
@@ -1142,10 +1186,14 @@ class ExportStaticSite extends AbstractStaticSiteJob
     public function getOembedMarkdown(array $data): string
     {
         if (isset($data['html'])) {
-            return sprintf('{{< omeka-html >}}%s{{< /omeka-html >}}', $data['html']);
+            return sprintf('{{< omeka-html >}}%s{{< /omeka-html >}}', $this->escapeShortcodes((string) $data['html']));
         }
         $type = $data['type'] ?? null;
         if ('photo' === $type && isset($data['url'])) {
+            // A double quote or a backslash would end or extend a quoted parameter.
+            foreach (['url', 'width', 'height', 'title'] as $key) {
+                $data[$key] = str_replace(['"', '\\'], '', (string) ($data[$key] ?? ''));
+            }
             return sprintf(
                 '{{< figure src="%s" width="%s" height="%s" alt="%s" >}}',
                 $data['url'],

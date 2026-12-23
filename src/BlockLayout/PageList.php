@@ -24,12 +24,16 @@ class PageList implements BlockLayoutInterface
                 } catch (NotFoundException $e) {
                     $sitePage = null;
                 }
+                if ($sitePage && !$sitePage->isPublic() && !$job->getStaticSite()->dataValue('include_private')) {
+                    // Do not link to private pages when private resources not included.
+                    $sitePage = null;
+                }
                 $pageList[] = '<li>';
                 if ($sitePage) {
                     $pageList[] = sprintf(
                         '<a href="{{< ref "pages/%s" >}}">%s</a>',
                         $sitePage->slug(),
-                        $sitePage->title()
+                        htmlspecialchars($job->escapeShortcodes($sitePage->title()))
                     );
                 } else {
                     $pageList[] = sprintf('%s', $job->translate('[Missing Page]'));

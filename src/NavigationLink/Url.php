@@ -18,7 +18,8 @@ class Url implements NavigationLinkInterface
             'name' => $navLink['data']['label'] ?: $job->translate('URL'),
             'identifier' => $id,
             'parent' => $parentId,
-            'url' => $navLink['data']['url'],
+            // The theme prints the URL inside double quotes without escaping it.
+            'url' => str_replace('"', '%22', $navLink['data']['url']),
             'weight' => $weight,
         ]);
     }

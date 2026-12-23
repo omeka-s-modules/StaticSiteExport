@@ -15,6 +15,8 @@ class IiifPresentation implements MediaRendererInterface
     ): string {
         $frontMatterPage['js'][] = 'vendor/mirador/mirador.min.js';
         $frontMatterPage['js'][] = 'js/iiif-viewer.js';
-        return sprintf('{{< omeka-iiif-viewer manifestId="%s" >}}', $media->source());
+        // A double quote or a backslash would end or extend the quoted parameter.
+        $source = str_replace(['"', '\\'], ['%22', '%5C'], (string) $media->source());
+        return sprintf('{{< omeka-iiif-viewer manifestId="%s" >}}', $source);
     }
 }

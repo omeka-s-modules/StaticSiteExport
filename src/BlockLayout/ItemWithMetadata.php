@@ -19,6 +19,9 @@ class ItemWithMetadata implements BlockLayoutInterface
             if (!$item) {
                 continue;
             }
+            if (!in_array($item->id(), $job->getItemIds())) {
+                continue; // Item not in the export.
+            }
             $markdown[] = $job->getValuesMarkdown($item, $frontMatterPage, $frontMatterBlock);
             $markdown[] = $job->getItemSetListMarkdown($item);
             $markdown[] = $job->getMediaListMarkdown($item);

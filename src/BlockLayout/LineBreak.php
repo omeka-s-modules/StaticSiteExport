@@ -13,6 +13,6 @@ class LineBreak implements BlockLayoutInterface
         ArrayObject $frontMatterPage,
         ArrayObject $frontMatterBlock
     ): string {
-        return sprintf('{{< omeka-html >}}<div class="break %s"></div>{{< /omeka-html >}}', $block->dataValue('break_type', ''));
+        return sprintf('{{< omeka-html >}}<div class="break %s"></div>{{< /omeka-html >}}', htmlspecialchars($job->escapeShortcodes($block->dataValue('break_type', ''))));
     }
 }

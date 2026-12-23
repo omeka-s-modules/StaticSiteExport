@@ -105,6 +105,9 @@ SQL;
                     if (!$item) {
                         continue;
                     }
+                    if (!$item->isPublic() && !$job->getStaticSite()->dataValue('include_private')) {
+                        continue; // Do not export private items when private resources not included.
+                    }
                     $addIds[] = $item->getId();
                 }
             }
@@ -134,6 +137,9 @@ SQL;
                     $media = $attachment->getMedia();
                     if (!$media) {
                         continue;
+                    }
+                    if ((!$media->isPublic() || !$media->getItem()->isPublic()) && !$job->getStaticSite()->dataValue('include_private')) {
+                        continue; // Do not export private media, or media of private items, when private resources not included.
                     }
                     $addIds[] = $media->getId();
                 }
